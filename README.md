@@ -65,6 +65,4 @@ src/main.ts(28,11): error TS2673: Constructor of class 'Singleton' is private an
 ## 4. 설명
 싱글톤 패턴은 클래스의 인스턴스를 하나만 생성하고, 어디서든 그 인스턴스에 접근하게 하는 생성 패턴이다.
 
-Singleton 클래스는 유일한 인스턴스를 `private static instance` 필드에 보관하며, 처음에는 이 값이 `null`이다. `getInstance()`는 `instance`가 `null`일 때만 `new Singleton()`으로 객체를 만들고, 그다음 호출부터는 보관해 둔 객체를 돌려주기 때문에 여러 번 요청해도 새 객체가 생기지 않는다. 또한 생성자가 `private`이므로 클래스 밖에서 `new Singleton()`을 쓰면 컴파일 오류가 난다. 따라서 인스턴스를 얻는 방법은 `getInstance()` 하나뿐이다.
-
-실제로 `a`와 `b`를 따로 받아 `a === b`로 비교해 보니 `true`가 나왔는데, 이는 단순히 값이 같은 것이 아니라 두 변수가 같은 객체를 가리킨다는 뜻이다. 또한 `a`로 카운터를 2번 올리고 mode를 `"dark"`로 바꾼 뒤 `b`로 읽었을 때도 바뀐 값이 그대로 보였다. 이를 통해 두 변수가 하나의 인스턴스를 공유한다는 것을 확인할 수 있었다.
+Singleton 클래스는 유일한 인스턴스를 `private static instance`에 보관하며, 처음에는 이 값이 `null`이다. `getInstance()`는 `instance`가 `null`일 때만 `new Singleton()`으로 객체를 만들고, 그다음 호출부터는 보관해 둔 객체를 돌려주기 때문에 여러 번 요청해도 새 객체가 생기지 않는다. 생성자가 `private`이라 클래스 밖에서 `new Singleton()`을 쓰면 컴파일 오류가 나므로, 인스턴스를 얻는 방법은 `getInstance()` 하나뿐이다. 실제로 `a`와 `b`를 따로 받아 `a === b`로 비교하면 `true`가 나오는데, 이는 값이 같은 것이 아니라 두 변수가 같은 객체를 가리킨다는 뜻이다. 또한 `a`로 카운터를 2번 올리고 mode를 `"dark"`로 바꾼 뒤 `b`로 읽었을 때 바뀐 값이 보였으므로, 두 변수가 하나의 인스턴스를 공유한다고 할 수 있다.
